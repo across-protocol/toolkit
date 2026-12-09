@@ -23,7 +23,7 @@
   <a href="https://github.com/across-protocol/toolkit/blob/master/LICENSE">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/license-AGPL-21262d?style=flat">
-      <img src="https://img.shields.io/badge/license-AGPL-f6f8fa?style=flat" alt="MIT License">
+      <img src="https://img.shields.io/badge/license-AGPL-f6f8fa?style=flat" alt="AGPL License">
     </picture>
   </a>
 </p>
@@ -253,7 +253,7 @@ For the full detailed reference see [here](./docs/README.md).
 ### Deposit and Fill Status
 
 - [`getDeposit`](./docs/classes/AcrossClient.md#getdeposit)
-- [`waitForFillTx`](./docs/classes/AcrossClient.md#getwaitforfilltx)
+- [`waitForFillTx`](./docs/classes/AcrossClient.md#waitforfilltx)
 
 ### Debugging via Tenderly
 
