@@ -65,7 +65,7 @@ const client = createAcrossClient({
 Now, you can retrieve a quote for a given route with an arbitrary token pair.
 
 ```ts
-import { parseEther } from "viem";
+import { parseUnits } from "viem";
 
 // USDC from Arbitrum -> ETH on Optimism
 const route = {
@@ -77,7 +77,7 @@ const route = {
 
 const swapQuote = await client.getSwapQuote({
   route,
-  amount: parseUnit("10", 6), // USDC decimals
+  amount: parseUnits("10", 6), // USDC decimals
 });
 ```
 
@@ -106,7 +106,7 @@ await client.executeSwapQuote({
       const { depositId, txReceipt } = progress;
     }
     if (progress.step === "fill" && progress.status === "txSuccess") {
-      // if the fill is successful, you have access the following data
+      // if the fill is successful you have access to the following data
       const { fillTxTimestamp, txReceipt, actionSuccess } = progress;
       // actionSuccess is a boolean flag, telling us if your cross chain messages were successful
     }
@@ -135,6 +135,7 @@ You only need to specify the destination chain actions.
 ```ts
 import { createAcrossClient } from "@across-protocol/app-sdk";
 import { mainnet, optimism, arbitrum } from "viem/chains";
+import { parseUnits } from "viem";
 import { useWalletClient } from "wagmi";
 
 const wallet = useWalletClient();
@@ -157,7 +158,7 @@ const route = {
 };
 const swapQuote = await client.getSwapQuote({
   route,
-  amount: parseUnit("10", 6), // USDC decimals
+  amount: parseUnits("10", 6), // USDC decimals
   actions: [
     {
       // Target contract of destination chain actions
@@ -252,7 +253,7 @@ For the full detailed reference see [here](./docs/README.md).
 ### Deposit and Fill Status
 
 - [`getDeposit`](./docs/classes/AcrossClient.md#getdeposit)
-- [`waitForFillTx`](./docs/classes/AcrossClient.md#waitforfilltx)
+- [`waitForFillTx`](./docs/classes/AcrossClient.md#getwaitforfilltx)
 
 ### Debugging via Tenderly
 
